@@ -58,3 +58,15 @@ A multi-tenant loyalty CRM built for small cafes (INR, `Asia/Kolkata` time, Engl
 - `npm run build` — typecheck + production Vite build
 - `npm test` — unit tests (`tests/unit`)
 - `npm run test:integration` — Postgres/RLS security tests (requires `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`)
+
+## Deploy to Netlify
+
+1. Connect the GitHub repo in Netlify (`netlify.toml` configures `npm run build`, `dist`, and SPA redirects automatically).
+2. Add Environment Variables in **Site configuration → Environment variables**:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+   *(Never add `SUPABASE_SERVICE_ROLE_KEY` to Netlify.)*
+3. After deploy, add your Netlify URL to Supabase **Authentication → URL Configuration** (**Site URL** and **Redirect URLs**: `https://<your-site>.netlify.app/set-password`, `https://<your-site>.netlify.app/login`), and update the Edge Function secret:
+   ```bash
+   supabase secrets set PUBLIC_APP_URL=https://<your-site>.netlify.app ALLOWED_ORIGIN=https://<your-site>.netlify.app
+   ```
